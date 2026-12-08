@@ -20,6 +20,9 @@
   --color-accent: #4f3ff0;
   --color-accent-hover: #3f2fd4;
   --color-accent-subtle: #ece9fd;
+  /* accent for text and icons on the dark background, such as link hovers: 6.5:1 against paper-dark (the plain
+     accent is only 2:1 there, short of the 4.5:1 accessibility minimum) */
+  --color-accent-on-dark: #b7aeff;
 
   --radius-pill: 999px;
 }

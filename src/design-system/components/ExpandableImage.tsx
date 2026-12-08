@@ -161,7 +161,7 @@ export const ExpandableImage = ({ src, alt, width, height, className }: Expandab
           className={className}
           style={open ? { visibility: "hidden" } : undefined}
         />
-        <span className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full bg-paper-dark/70 text-paper backdrop-blur-sm transition-colors group-hover:text-accent">
+        <span className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full bg-paper-dark/70 text-paper backdrop-blur-sm transition-colors group-hover:text-accent-on-dark">
           <ExpandIcon />
         </span>
       </button>
@@ -187,7 +187,7 @@ export const ExpandableImage = ({ src, alt, width, height, className }: Expandab
               type="button"
               onClick={handleClose}
               aria-label="Close"
-              className="absolute right-6 top-6 flex h-10 w-10 items-center justify-center rounded-full bg-paper-dark/70 text-paper transition-colors hover:text-accent"
+              className="absolute right-6 top-6 flex h-10 w-10 items-center justify-center rounded-full bg-paper-dark/70 text-paper transition-colors hover:text-accent-on-dark"
               style={{ opacity: animateIn ? 1 : 0, transition: `opacity ${TRANSITION_MS}ms ease-out` }}
             >
               <CloseIcon />

@@ -60,7 +60,7 @@ export const ImageCarousel = ({ images, className }: ImageCarouselProps) => {
             type="button"
             onClick={goPrev}
             aria-label="Previous image"
-            className="absolute left-0 top-0 flex h-full w-16 items-center justify-start pl-3 text-paper transition-colors hover:text-accent"
+            className="absolute left-0 top-0 flex h-full w-16 items-center justify-start pl-3 text-paper transition-colors hover:text-accent-on-dark"
           >
             <span className="flex h-9 w-9 items-center justify-center rounded-full bg-paper-dark/70 backdrop-blur-sm">
               <ArrowIcon direction="left" />
@@ -70,7 +70,7 @@ export const ImageCarousel = ({ images, className }: ImageCarouselProps) => {
             type="button"
             onClick={goNext}
             aria-label="Next image"
-            className="absolute right-0 top-0 flex h-full w-16 items-center justify-end pr-3 text-paper transition-colors hover:text-accent"
+            className="absolute right-0 top-0 flex h-full w-16 items-center justify-end pr-3 text-paper transition-colors hover:text-accent-on-dark"
           >
             <span className="flex h-9 w-9 items-center justify-center rounded-full bg-paper-dark/70 backdrop-blur-sm">
               <ArrowIcon direction="right" />

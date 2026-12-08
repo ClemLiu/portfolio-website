@@ -43,7 +43,7 @@ export const PrototypeViewer = ({ prototypes }: PrototypeViewerProps) => {
             onClick={() => setIndex((i) => Math.max(0, i - 1))}
             disabled={index === 0}
             aria-label="Previous prototype"
-            className={`${pageButton} text-paper hover:text-accent disabled:pointer-events-none disabled:opacity-40`}
+            className={`${pageButton} text-paper hover:text-accent-on-dark disabled:pointer-events-none disabled:opacity-40`}
           >
             ‹
           </button>
@@ -55,7 +55,7 @@ export const PrototypeViewer = ({ prototypes }: PrototypeViewerProps) => {
               aria-label={`Prototype ${i + 1}: ${p.title}`}
               aria-current={i === index ? "page" : undefined}
               className={`${pageButton} ${
-                i === index ? "border-paper bg-paper text-paper-dark" : "text-paper hover:text-accent"
+                i === index ? "border-paper bg-paper text-paper-dark" : "text-paper hover:text-accent-on-dark"
               }`}
             >
               {i + 1}
@@ -66,7 +66,7 @@ export const PrototypeViewer = ({ prototypes }: PrototypeViewerProps) => {
             onClick={() => setIndex((i) => Math.min(last, i + 1))}
             disabled={index === last}
             aria-label="Next prototype"
-            className={`${pageButton} text-paper hover:text-accent disabled:pointer-events-none disabled:opacity-40`}
+            className={`${pageButton} text-paper hover:text-accent-on-dark disabled:pointer-events-none disabled:opacity-40`}
           >
             ›
           </button>
@@ -96,7 +96,7 @@ export const PrototypeViewer = ({ prototypes }: PrototypeViewerProps) => {
               href={current.figmaUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="underline hover:text-accent"
+              className="underline hover:text-accent-on-dark"
             >
               Open in Figma
             </a>

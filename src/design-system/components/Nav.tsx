@@ -7,7 +7,7 @@ const LinkedInIcon = () => (
   </svg>
 );
 
-const linkClass = "font-serif text-base text-paper transition-colors hover:text-accent md:text-2xl";
+const linkClass = "font-serif text-base text-paper transition-colors hover:text-accent-on-dark md:text-2xl";
 
 export const Nav = ({
   brand = "Clem",
@@ -35,8 +35,9 @@ export const Nav = ({
     return () => document.removeEventListener("astro:page-load", update);
   }, []);
 
-  // case studies live under /work/, which belongs to Portfolio
-  const isPortfolio = path === "/" || (path?.startsWith("/work/") ?? false);
+  // Case studies live under /work/, which belongs to Portfolio. The home page opens on the landing screen, so
+  // nothing is marked there; further down, where the projects are, the floating nav marks Portfolio.
+  const isPortfolio = path?.startsWith("/work/") ?? false;
   const linkClassFor = (active: boolean) =>
     active ? `${linkClass} underline decoration-2 underline-offset-4` : linkClass;
 
@@ -93,7 +94,7 @@ export const Nav = ({
             target="_blank"
             rel="noopener noreferrer"
             aria-label="LinkedIn"
-            className="text-paper transition-colors hover:text-accent"
+            className="text-paper transition-colors hover:text-accent-on-dark"
           >
             <LinkedInIcon />
           </a>
