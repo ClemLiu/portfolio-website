@@ -18,7 +18,7 @@ const optimizedPhoto = await getImage({ src: photo });
 					height={optimizedPhoto.attributes.height}
 					class="aspect-square w-full rounded-full object-cover"
 				/>
-				<WigglyFrame client:load radius={999} strokeWidth={8} />
+				<WigglyFrame client:load radius={999} circle strokeWidth={8} />
 			</div>
 
 			<div class="prose prose-invert max-w-none prose-headings:font-serif prose-headings:text-paper prose-p:text-ink-100">
