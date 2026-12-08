@@ -18,6 +18,8 @@ const caseStudies = defineCollection({
       order: z.number().optional(),
       /** true when the entry has its own page in src/pages/work/ instead of using the article template */
       customPage: z.boolean().optional(),
+      /** true takes the project off the site (no home card, no page) while keeping its content here */
+      hidden: z.boolean().optional(),
     }),
 });
 

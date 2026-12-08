@@ -1,0 +1,65 @@
+---
+// The first screen of the home page: it fills the window, and one scroll snaps on to the projects.
+// Layout and snapping are in global.css under "landing screen".
+import { LogoCursorReactive } from "./LogoCursorReactive";
+
+const linkedIn = "https://www.linkedin.com/in/clément-liu-6606b290/";
+---
+
+<section class="landing blur-fade-in">
+	<div class="landing-visual">
+		<LogoCursorReactive
+			client:load
+			idPrefix="landingLogo"
+			className="h-auto w-[min(72vw,520px,44svh)]"
+			wiggle={7}
+			smoothen={1.7}
+			octaves={3}
+			noiseSpeed={0.9}
+			idleSpinSpeed={45}
+			hoverSpinSpeed={200}
+		/>
+	</div>
+
+	<div>
+		<h1 class="max-w-4xl font-serif text-3xl leading-tight text-paper md:text-4xl">
+			UI/UX, Product Designer in Montréal
+		</h1>
+		<p class="mt-3 font-sans text-lg">
+			<strong class="text-paper">Looking for work</strong>
+		</p>
+		<div class="mt-8 flex flex-wrap items-center gap-6">
+			<a
+				href="#work"
+				class="landing-cta inline-flex items-center gap-2 rounded-pill bg-accent px-6 py-3 font-sans text-base font-medium text-paper transition-colors hover:bg-accent-hover"
+			>
+				See my work <span aria-hidden="true">↓</span>
+			</a>
+			<a
+				href={linkedIn}
+				target="_blank"
+				rel="noopener noreferrer"
+				class="font-sans text-base text-paper underline underline-offset-4 transition-colors hover:text-accent"
+			>
+				LinkedIn
+			</a>
+		</div>
+	</div>
+</section>
+
+<script>
+	// "See my work", and "Portfolio" in the top nav while already on the home page, glide down to the projects.
+	// Caught before the page router sees the click, so it isn't treated as a new page.
+	document.addEventListener(
+		"click",
+		(event) => {
+			const link = (event.target as Element).closest?.('.landing-cta, a[href="/#work"]');
+			const work = document.getElementById("work");
+			if (!link || !work || event.metaKey || event.ctrlKey || event.shiftKey) return;
+			event.preventDefault();
+			const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+			work.scrollIntoView({ behavior: still ? "auto" : "smooth" });
+		},
+		true,
+	);
+</script>

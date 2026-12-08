@@ -2,7 +2,8 @@
 @plugin "@tailwindcss/typography";
 
 @theme {
-  --font-serif: "Jua", ui-serif, Georgia, serif;
+  /* Jua has no accented letters; Fredoka, similarly rounded, fills in for them (é in "Montréal") */
+  --font-serif: "Jua", "Fredoka", ui-serif, Georgia, serif;
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
 
@@ -136,6 +137,8 @@ img {
      the dependency on either page's actual content height entirely. */
   animation: none;
   height: 100vh;
+  /* moved down into view when the new page opens partway down (see BaseLayout.astro) */
+  translate: 0 var(--enter-shift, 0px);
 }
 
 /* the browser's default object-fit for these pseudo-elements is "fill" —
@@ -150,10 +153,10 @@ img {
   object-fit: none;
 }
 
-/* the entering page always starts at its own natural top — that's normal,
-   correct page-load behavior. */
+/* the entering page is shown from wherever it opened: its top as a rule,
+   further down for a link to the projects or going back */
 ::view-transition-new(page-content) {
-  object-position: top;
+  object-position: 50% calc(-1 * var(--enter-shift, 0px));
 }
 
 /* the departing page, though, defaults to object-position: top too — which
@@ -164,7 +167,7 @@ img {
    BaseLayout.astro) so the exit instead animates from whatever was
    actually on screen. */
 ::view-transition-old(page-content) {
-  object-position: 50% calc(-1 * var(--exit-scroll-y, 0px));
+  object-position: 50% calc(var(--enter-scroll-y, 0px) - var(--enter-shift, 0px) - var(--exit-scroll-y, 0px));
 }
 
 ::view-transition-old(page-content) {
@@ -358,5 +361,95 @@ img {
 @media (prefers-reduced-motion: reduce) {
   .tf-glow {
     animation: none;
+  }
+}
+
+/* ---------- landing screen (home page) ---------- */
+/* --landing-top is the nav plus the space above the page content, so the landing screen ends exactly at the
+   bottom of the window */
+:root {
+  --landing-top: 188px;
+}
+@media (min-width: 768px) {
+  :root {
+    --landing-top: 194px;
+  }
+}
+.landing {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  min-height: calc(100svh - var(--landing-top));
+  padding-bottom: 2rem;
+  scroll-snap-align: start;
+  /* snaps to the very top of the page, nav included */
+  scroll-margin-top: var(--landing-top);
+}
+.landing-visual {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  min-height: 140px;
+}
+/* taller than the window, so it can be scrolled freely once there: the only snap is between the two screens */
+.landing-work {
+  padding-top: 2.5rem;
+  scroll-snap-align: start;
+  /* a hard flick from the landing screen stops here instead of overshooting into the grid */
+  scroll-snap-stop: always;
+}
+/* gentle on touch screens, definite with a mouse or trackpad, off for reduced motion */
+html:has(.landing) {
+  scroll-snap-type: y proximity;
+}
+@media (min-width: 768px) and (pointer: fine) {
+  html:has(.landing) {
+    scroll-snap-type: y mandatory;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html:has(.landing) {
+    scroll-snap-type: none;
+  }
+}
+/* the large logo stands in for the nav's on the landing page */
+html:has(.landing) .nav-logo {
+  visibility: hidden;
+}
+
+/* ---------- floating nav (home page, past the landing screen) ---------- */
+.float-nav {
+  position: fixed;
+  z-index: 50;
+  right: 0;
+  bottom: 1rem;
+  left: 0;
+  width: max-content;
+  max-width: calc(100vw - 2rem);
+  margin-inline: auto;
+  opacity: 0;
+  translate: 0 12px;
+  /* hidden also takes it out of the tab order */
+  visibility: hidden;
+  transition:
+    opacity 250ms cubic-bezier(0.22, 1, 0.36, 1),
+    translate 250ms cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s 250ms;
+}
+.float-nav[data-show] {
+  opacity: 1;
+  translate: 0;
+  visibility: visible;
+  transition:
+    opacity 250ms cubic-bezier(0.22, 1, 0.36, 1),
+    translate 250ms cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .float-nav,
+  .float-nav[data-show] {
+    translate: 0;
+    transition: none;
   }
 }

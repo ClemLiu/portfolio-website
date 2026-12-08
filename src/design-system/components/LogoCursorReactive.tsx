@@ -2,6 +2,8 @@ import { useEffect, useRef } from "react";
 
 export type LogoCursorReactiveProps = {
   className?: string;
+  /** names the gradient and filter; give each copy on a page its own */
+  idPrefix?: string;
   /** Figma "Frequency" (horizontal) — center of the range the cursor maps across */
   frequencyX?: number;
   /** Figma "Frequency" (vertical) — center of the range the cursor maps across */
@@ -56,6 +58,7 @@ function noise1D(t: number) {
 // last position when the mouse stops, while the bob keeps going regardless.
 export const LogoCursorReactive = ({
   className,
+  idPrefix = "clemLogoCursor",
   frequencyX = 0.035,
   frequencyY = 0.09,
   wiggle = 3.5,
@@ -153,7 +156,7 @@ export const LogoCursorReactive = ({
       <defs>
         <linearGradient
           ref={gradientRef}
-          id="clemLogoCursorGradient"
+          id={`${idPrefix}Gradient`}
           x1="94.2749"
           y1="12.6165"
           x2="87.7359"
@@ -163,7 +166,7 @@ export const LogoCursorReactive = ({
           <stop stopColor="#4B66FF" />
           <stop offset="1" stopColor="#E6A53C" />
         </linearGradient>
-        <filter id="clemLogoCursorStroke" x="-15%" y="-15%" width="130%" height="130%">
+        <filter id={`${idPrefix}Stroke`} x="-15%" y="-15%" width="130%" height="130%">
           <feTurbulence
             ref={turbulenceRef}
             type="fractalNoise"
@@ -178,9 +181,9 @@ export const LogoCursorReactive = ({
       </defs>
       <g ref={groupRef} style={{ transformOrigin: "center", transformBox: "fill-box" }}>
         <path
-          filter="url(#clemLogoCursorStroke)"
+          filter={`url(#${idPrefix}Stroke)`}
           d="M13.2737 67.7705C8.79928 56.6675 3.81148 32.7532 24.7198 14.9938C45.8851 -2.9839 68.9289 22.1532 95.9158 20.7578C122.903 19.3625 143.726 11.0644 163.119 31.5689C179.62 49.0159 172.262 73.4817 162.353 85.2102C143.355 107.696 127.498 83.0846 79.6119 89.2522C29.1922 95.7462 17.748 78.8734 13.2737 67.7705Z"
-          stroke="url(#clemLogoCursorGradient)"
+          stroke={`url(#${idPrefix}Gradient)`}
           strokeWidth="8"
         />
         <path

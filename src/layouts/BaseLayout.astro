@@ -26,7 +26,7 @@ const { title, description } = Astro.props;
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 		<link
-			href="https://fonts.googleapis.com/css2?family=Jua&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=block"
+			href="https://fonts.googleapis.com/css2?family=Jua&family=Fredoka:wght@500&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=block"
 			rel="stylesheet"
 		/>
 		<slot name="head" />
@@ -57,16 +57,25 @@ const { title, description } = Astro.props;
 			// actually painted with it. Re-apply the saved value right after the
 			// swap so it survives for the rest of the transition.
 			document.addEventListener("astro:after-swap", () => {
-				document.documentElement.style.setProperty("--exit-scroll-y", `${exitScrollY}px`);
+				const root = document.documentElement.style;
+				root.setProperty("--exit-scroll-y", `${exitScrollY}px`);
+				// A page can open partway down (the "Portfolio" link, or going back). The transition is drawn
+				// over the page content's box, which then starts above the window: shift it back into view.
+				const content = document.querySelector("[data-page-content]");
+				const top = content ? content.getBoundingClientRect().top + window.scrollY : 0;
+				root.setProperty("--enter-scroll-y", `${window.scrollY}px`);
+				root.setProperty("--enter-shift", `${Math.max(0, window.scrollY - top)}px`);
 			});
 		</script>
 	</head>
 	<body>
 		<div class="mx-auto max-w-[1440px] px-10">
 			<Nav client:load transition:persist />
-			<div transition:name="page-content" class="pt-10">
+			<div transition:name="page-content" class="pt-10" data-page-content>
 				<slot />
 			</div>
 		</div>
+		<!-- for things fixed to the window: kept outside the transitioning page content -->
+		<slot name="overlay" />
 	</body>
 </html>

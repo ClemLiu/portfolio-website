@@ -11,7 +11,7 @@ const linkClass = "font-serif text-base text-paper transition-colors hover:text-
 
 export const Nav = ({
   brand = "Clem",
-  portfolioHref = "/",
+  portfolioHref = "/#work",
   prototypeHref = "/prototype",
   aboutHref = "/about",
   linkedInHref = "https://www.linkedin.com/in/clément-liu-6606b290/",
@@ -67,7 +67,7 @@ export const Nav = ({
           (three text links plus the logo are wider than a phone); from md
           up it's a single row: logo on the left, links + LinkedIn on the right. */}
       <div className="flex flex-col items-start gap-3 md:flex-row md:items-center md:justify-between">
-        <a href="/" aria-label={brand} className="shrink-0">
+        <a href="/" aria-label={brand} className="nav-logo shrink-0">
           <LogoCursorReactive
             className="h-16 w-auto md:h-[106px]"
             wiggle={7}
