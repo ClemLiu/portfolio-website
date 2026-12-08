@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { BRAND_STOPS } from "./brandGradient";
 
 export type LogoCursorReactiveProps = {
   className?: string;
@@ -163,8 +164,9 @@ export const LogoCursorReactive = ({
           y2="93.3844"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stopColor="#4B66FF" />
-          <stop offset="1" stopColor="#E6A53C" />
+          {BRAND_STOPS.map(([offset, color]) => (
+            <stop key={offset} offset={offset} stopColor={color} />
+          ))}
         </linearGradient>
         <filter id={`${idPrefix}Stroke`} x="-15%" y="-15%" width="130%" height="130%">
           <feTurbulence

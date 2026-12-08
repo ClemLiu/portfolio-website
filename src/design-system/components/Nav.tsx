@@ -62,7 +62,7 @@ export const Nav = ({
   }, []);
 
   return (
-    <nav ref={navRef} className="blur-fade-in relative bg-paper-dark py-6 font-sans">
+    <nav ref={navRef} className="blur-fade-in relative py-6 font-sans">
       {/* Below md the logo sits on its own row with the links underneath
           (three text links plus the logo are wider than a phone); from md
           up it's a single row: logo on the left, links + LinkedIn on the right. */}

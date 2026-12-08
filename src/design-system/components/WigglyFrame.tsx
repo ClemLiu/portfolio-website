@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef } from "react";
+import { BRAND_STOPS } from "./brandGradient";
 
 export type WigglyFrameProps = {
   className?: string;
@@ -105,8 +106,9 @@ export const WigglyFrame = ({
           y2="100%"
           gradientUnits="objectBoundingBox"
         >
-          <stop stopColor="#4B66FF" />
-          <stop offset="1" stopColor="#E6A53C" />
+          {BRAND_STOPS.map(([offset, color]) => (
+            <stop key={offset} offset={offset} stopColor={color} />
+          ))}
         </linearGradient>
         <filter id={`${id}-wiggle`} x="-15%" y="-15%" width="130%" height="130%">
           <feTurbulence

@@ -1,7 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 182 106" fill="none">
   <defs>
     <linearGradient id="faviconGradient" x1="94.2749" y1="12.6165" x2="87.7359" y2="93.3844" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#4B66FF" />
+      <stop offset="0" stop-color="#4B66FF" />
+      <stop offset="0.125" stop-color="#8065DC" />
+      <stop offset="0.25" stop-color="#9B69BA" />
+      <stop offset="0.375" stop-color="#AA6EA1" />
+      <stop offset="0.5" stop-color="#B67591" />
+      <stop offset="0.625" stop-color="#C47D84" />
+      <stop offset="0.75" stop-color="#D48573" />
+      <stop offset="0.875" stop-color="#E2925A" />
       <stop offset="1" stop-color="#E6A53C" />
     </linearGradient>
   </defs>
