@@ -5,8 +5,6 @@ export type WigglyFrameProps = {
   className?: string;
   /** Corner radius, in px — match the framed element's own border-radius */
   radius?: number;
-  /** for a round frame: fits the gradient to the circle, so both end colours show */
-  circle?: boolean;
   /** Matches the logo's stroke thickness */
   strokeWidth?: number;
   /** Base turbulence frequency the wiggle drifts around */
@@ -51,7 +49,6 @@ function noise1D(t: number) {
 export const WigglyFrame = ({
   className,
   radius = 12,
-  circle = false,
   strokeWidth = 8,
   frequencyX = 0.035,
   frequencyY = 0.09,
@@ -64,10 +61,11 @@ export const WigglyFrame = ({
   seed = 0,
 }: WigglyFrameProps) => {
   const id = useId();
-  // The gradient runs corner to corner of the frame's box, but a circle never gets near the corners: only the
-  // blended middle colours would land on it. Starting and ending 14.6% in (where the circle meets that diagonal's
-  // direction) puts pure blue on one side of the ring and pure orange on the other, at any angle of the spin.
-  const inset = circle ? 50 - 50 / Math.SQRT2 : 0;
+  // Corner to corner, the gradient is only at full strength in the very corners: as it spins, the edges of the
+  // frame mostly land on the blended middle colours (pink). Starting and ending 14.6% in makes the gradient exactly
+  // one box-width long, so the frame's edges reach pure blue on one side and pure orange on the other at any angle
+  // of the spin. The ends stay solid past that point.
+  const inset = 50 - 50 / Math.SQRT2;
   const turbulenceRef = useRef<SVGFETurbulenceElement>(null);
   const gradientRef = useRef<SVGLinearGradientElement>(null);
 
